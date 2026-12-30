@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Natan Muleta | Unity and C# game developer</title>
+<meta name="description" content="Natan Muleta is a game developer and game design reviewer in Houston, Texas. Play a poker hand and watch the game state drive every animation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Natan Muleta, Unity and C# game developer">
+<meta property="og:description" content="Play a poker hand and watch the game state drive every animation.">
+<meta name="theme-color" content="#4a0b20">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="band top">
+  <a class="name" href="#home">Natan Muleta</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#review">Review</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="pill">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="band hero" id="home">
+  <div class="intro">
+    <h1>I build games in Unity and C#, and review what keeps players in them.</h1>
+    <p>I made a poker game for a Las Vegas client. This table is a small web version of the same idea: the rules decide what happened, then the animation shows it.</p>
+  </div>
+
+  <div class="stage">
+    <div class="tablewrap">
+      <div class="table" id="table" tabindex="-1" role="group" aria-label="Playable poker table">
+        <div class="felt">
+          <div class="seat them">
+            <div class="cards" id="cards-1"></div>
+            <p class="who"><b>Dealer</b> <span id="stack-1">1000</span><i class="button" id="button-1" title="Dealer button">D</i></p>
+          </div>
+          <div class="middle">
+            <div class="bet" id="bet-1"></div>
+            <div class="cards board" id="board"></div>
+            <div class="bet" id="bet-0"></div>
+            <p class="pot" id="pot">Pot 0</p>
+          </div>
+          <div class="seat us">
+            <div class="cards" id="cards-0"></div>
+            <p class="who"><b>You</b> <span id="stack-0">1000</span><i class="button" id="button-0" title="Dealer button">D</i></p>
+          </div>
+          <div class="deck" id="deck" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="say" id="say" role="status">Shuffling</p>
+      <div class="moves">
+        <button id="fold" type="button">Fold</button>
+        <button id="call" type="button">Check</button>
+        <button id="raise" type="button" class="main">Bet</button>
+        <button id="next" type="button" class="main" hidden>Deal next hand</button>
+      </div>
+    </div>
+
+    <aside class="panel" aria-label="What the game is doing">
+      <h2>Under the table</h2>
+      <ol class="phases" id="phases"></ol>
+      <dl>
+        <div><dt>To act</dt><dd id="s-act">Dealer</dd></div>
+        <div><dt>Your win chance</dt><dd id="s-odds">50%</dd></div>
+      </dl>
+      <h3>Animation queue</h3>
+      <ol class="queue" id="queue"></ol>
+      <div class="knobs">
+        <label for="speed">Speed <output id="speed-out">1x</output></label>
+        <input id="speed" type="range" min="0.5" max="3" step="0.5" value="1">
+        <label for="pause">Pause before a reveal <output id="pause-out">0.4s</output></label>
+        <input id="pause" type="range" min="0" max="2" step="0.2" value="0.4">
+      </div>
+      <div class="tools">
+        <button id="skip" type="button">Skip animation</button>
+        <button id="sound" type="button" aria-pressed="false">Sound off</button>
+      </div>
+    </aside>
+  </div>
+  <p class="fine">Fixed-limit Texas hold'em with play chips only. Made for this portfolio; it isn't the client's build.</p>
+</section>
+
+<section class="band paper" id="work">
+  <div class="split">
+    <h2>A poker table for a Las Vegas client</h2>
+    <p class="lead">Built in Unity and C# for a studio serving casino and entertainment clients. The client needed a poker game that felt as smooth and trustworthy as a real table.</p>
+  </div>
+
+  <div class="lanes" role="img" aria-label="Four steps of a hand. Dealing, betting, revealing and paying out each change the game state first, and the matching animation follows.">
+    <div class="lane-head"><span>Game state</span><span>Animation</span></div>
+    <div class="step"><b>Deal</b><span>Each player owns two cards</span><i></i><em>Cards slide from the deck</em></div>
+    <div class="step"><b>Bet</b><span>Stacks, bets and turn update</span><i></i><em>Chips move to the line</em></div>
+    <div class="step"><b>Reveal</b><span>Hands are ranked</span><i></i><em>Cards turn face up</em></div>
+    <div class="step"><b>Payout</b><span>The pot has a winner</span><i></i><em>Winning cards lift</em></div>
+  </div>
+
+  <div class="story">
+    <article>
+      <h3>Challenge</h3>
+      <p>Dealing, betting, reveals and payouts are long multi-step sequences, and all of them had to stay in sync with the game state.</p>
+    </article>
+    <article>
+      <h3>Solution</h3>
+      <p>I built the poker game flow, betting rounds, hand evaluation and table UI. Multi-step animations run as state-driven sequences, so every visual step matches the game logic. I tuned timing and easing for a polished feel.</p>
+    </article>
+    <article>
+      <h3>Outcome</h3>
+      <p>I delivered a fully playable poker build to the client, with animation sequences that ran reliably across the full game loop.</p>
+    </article>
+    <article>
+      <h3>What I learned</h3>
+      <p>Structure game state and animation separately, so each can change without breaking the other. Break a large visual feature into small, testable steps.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band sky" id="review">
+  <div class="split">
+    <h2>How I review a game</h2>
+    <p class="lead">I read a design as a developer and as a player, then write what to improve and why. Here is an example review of the poker table on this page.</p>
+  </div>
+  <div class="desk">
+    <div class="tabs" role="tablist" aria-label="Review lens" id="tabs"></div>
+    <div class="note" id="note" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band paper" id="experience">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <article>
+      <h3>AfterQuery</h3>
+      <p class="role">Game design reviewer, AI evaluation</p>
+      <p>Review game design submissions from a development and a design perspective, to improve how AI systems evaluate games and player engagement. Assess how well each design applies game psychology, and write clear, documented feedback that follows the project's guidelines.</p>
+    </article>
+    <article>
+      <h3>Revelo</h3>
+      <p class="role">Game design reviewer, AI evaluation</p>
+      <p>Review game submissions against written guidelines. Explain in structured English what contributors should improve, and why it matters for player engagement.</p>
+    </article>
+    <article>
+      <h3>Casino and entertainment game studio</h3>
+      <p class="role">Game developer, Unity and C#</p>
+      <p>Developed games for casino and entertainment clients, including the poker game for a Las Vegas client: game flow, betting rounds, hand evaluation, table UI and animation sequences.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band wine" id="skills">
+  <h2>Skills</h2>
+  <div class="hands" id="hands"></div>
+</section>
+</main>
+
+<footer class="band sky contact" id="contact">
+  <h2>Have a game to build or review?</h2>
+  <a class="phone" href="tel:+13468631887">+1 (346) 863-1887</a>
+  <div class="foot">
+    <p>Natan Muleta<br>Houston, Texas, United States</p>
+    <button type="button" id="copy">Copy number</button>
+  </div>
+</footer>
+</body>
+</html>
